@@ -1,4 +1,4 @@
-This post explains how to compile and install TCAMT on **Debian** based on Linux Distribution.
+This post explains how to compile and install TCAMT on **Debian/Ubuntu** based on Linux Distribution.
 
 ## Getting MySQL with importing data
 
@@ -20,6 +20,11 @@ Create the `igl` schema in MySQL.
 ```
 $ sudo mysql
 mysql> create database igl;
+mysql> quit
+```
+
+On Debian/Ubuntu, the root uses `auth_socket` plugin in MySQL-Server. Change to `mysql_native_password for using JDBC connection.
+```
 mysql> update user set plugin='mysql_native_password' where User='root';
 mysql> FLUSH PRIVILEGES;
 mysql> quit
@@ -92,6 +97,8 @@ $ mongo
 1
 ```
 
+## Frontend Development
+
 #### Install Node.js and NPM
 
 **Node.js** is a JavaScript-based environment which you can use to create web-servers and networked applications. You can also use it to perform helpful tasks on your computer such as concatenating and minifying JavaScript files and compiling Sass files into CSS.
@@ -148,6 +155,8 @@ This should install the latest Ruby version.
 ```
 $ sudo npm install -g grunt-cli
 ```
+
+## Backend Development
 
 #### Install Java Development Kit(JDK) 
 
@@ -232,4 +241,33 @@ $ cd ~/Download
 $ tar zxvf eclipse-inst-linux64.tar.gz
 $ cd eclipse-installer
 $ ./eclipse-inst
+```
+
+Create Application Launcher in the Desktop 
+```
+$ cat << EOF > eclipse.desktop
+[Desktop Entry]
+Name=Eclipse
+Type=Application
+Exec=/opt/eclipse/jee-2020-03/eclipse/eclipse
+Terminal=false
+Icon=/opt/eclipse/jee-2020-03/eclipse/icon.xpm
+Comment=Integrated Development Environment
+EOF
+$ sudo desktop-file-install eclipse.desktop
+```
+
+## Uninstalling TCAMT on Debian/Ubuntu
+
+```
+$ sudo apt purge tomcat9
+$ sudo apt purge maven
+$ sudo apt purge openjdk-11-jre
+$ sudo apt purge adoptopenjdk\*
+$ sudo apt purge mysql-\*
+$ sudo apt purge mongodb-\*
+$ sudo apt-get purge nodejs
+$ sudo apt autoremove
+$ sudo rm -Rf /opt/apache-tomcat-9.0.33
+$ sudo rm -Rf /opt/eclipse
 ```
