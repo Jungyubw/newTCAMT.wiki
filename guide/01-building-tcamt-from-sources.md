@@ -342,4 +342,20 @@ First, click on the icon to run `eclpise-jee`
 #### 18. If your development environment is installed properly, _Test Plans_ are displayed as follows.
 ![check-ui](https://raw.githubusercontent.com/wiki/Jungyubw/newTCAMT/images/eclipse/330-check-ui.png)
 
-Good luck with you!
+## Uninstalling TCAMT on MacOSX
+
+```
+$ brew services stop mysql@5.7
+$ brew uninstall mysql@5.7
+$ rm -Rf /usr/local/var/mysql
+$ rm -Rf /usr/local/etc/my.cnf*
+$ brew services stop mongodb-community@4.2
+$ brew uninstall mongodb-community@4.2
+$ brew uninstall tomcat
+$ brew uninstall maven
+$ brew cask uninstall adoptopenjdk8
+$ brew cask uninstall eclipse-jee
+$ rm -Rf ~/.eclipse
+$ rm -Rf ~/.m2
+$ rm -Rf eclipse-workspace
+```
