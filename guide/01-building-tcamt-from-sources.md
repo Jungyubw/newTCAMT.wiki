@@ -1,0 +1,272 @@
+# Building TCAMT from sources
+
+This post explains how to compile and install TCAMT from the source code on **macOS Catalina**
+
+### Prerequisites
+
+##### Install Xcode command-line tools
+
+Apple’s XCode includes command-line tools that are required by `brew`, and is available for free on the App Store. Make sure you are running the latest version.
+
+```
+$ xcode-select --install
+```
+
+##### Install Homebrew
+
+OSX does not include the Homebrew brew package by default.
+
+```
+$ /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)"
+```
+
+### Getting MySQL with importing data
+
+Install **MySQL** with package manager. It is used as database for the user account of TCAMT and old-IGAMT.
+
+```
+$ brew install mysql@5.7
+```
+
+Start MySQL-Server. **Note that it is persistent after rebooting**.
+
+```
+$ brew services start mysql@5.7
+```
+
+Make sure the MySQL-Server is started.
+```
+$ pf -ef | grep mysql
+mysql     1183     1  0 09:37 ?        00:00:02 /usr/sbin/mysqld --daemonize --pid-file=/run/mysqld/mysqld.pid
+```
+
+Create the `igl` schema in MySQL.
+```
+$ export PATH="/usr/local/opt/mysql@5.7/bin:$PATH"
+$ mysql -u root
+mysql> create database igl;
+mysql> quit
+```
+
+Go the original DB server, and export MySQL using `mysqldump` command.
+
+```
+$ mysqldump -u root -p igl > Dump20200404.sql
+```
+
+In your local machine, import a default data using MySQL-Client program `mysql`.
+```
+$ mysql -u root igl < Dump20200404.sql
+```
+
+Verify that the data has been moved correctly.
+```
+$ mysql -u root igl
+mysql> quit
+```
+
+### Getting MongoDB with importing data
+
+Install **MongoDB** with package manager. It is the main database for IGAMT(old-IGAMT)and TCAMT.
+
+```
+$ brew tap mongodb/brew
+$ brew install mongodb-community@4.2
+```
+
+Start MongoDB-Server. **Note that it is persistent after rebooting**.
+
+```
+$ brew services start mongodb-community@4.2
+```
+
+Make sure the MongoDB-Server is started.
+```
+$ pf -ef | grep mongod
+mongodb   1075     1  0 09:37 ?        00:00:16 /usr/bin/mongod --unixSocketPrefix=/run/mongodb --config /etc/mongodb.conf
+```
+
+Go the original DB server, and export MongoDB using `mongodump` command.
+
+```
+$ mongodump --out=/tmp/dump/
+```
+
+In your local machine, import a default data using MongoDB-Client program `mongorestore`.
+```
+$ mongorestore --db igamt-user /tmp/dump/igamt-user
+$ mongorestore --db igamt /tmp/dump/igamt
+$ mongorestore --db igamt-hl7 /tmp/dump/igamt-hl7
+$ mongorestore --db tcl /tmp/dump/tcl
+```
+
+Verify that the data has been moved correctly.
+```
+$ mongo
+> use igamt-user
+> db.account.count();
+1
+```
+
+### Downloading source code from Github
+
+Git clone.
+
+```
+$ git clone https://github.com/Jungyubw/newTCAMT.git
+$ cd newTCAMT
+$ git checkout test
+```
+
+### Frontend Development
+
+The part of a website that user interacts with directly is termed as **front end**. It is also referred to as the `client side` of the application.
+
+##### Install Node.js and NPM
+
+**Node.js** is a JavaScript-based environment which you can use to create web-servers and networked applications. You can also use it to perform helpful tasks on your computer such as concatenating and minifying JavaScript files and compiling Sass files into CSS.
+
+**NPM** is a `package manager` that makes installing Node `packages` fast and easy. A package, also called a module, is just a code library that extends Node by adding useful features. For example, the `request` module simplifies the process of making HTTP requests so you can easily get web resources from other sites.
+
+NPM is installed when you install Node.js. Installing Node.js and NPM is pretty straightforward using Homebrew.
+
+```
+$ brew install node
+```
+
+Make sure you have Node and NPM installed by running simple command to see what version of each is installed:
+
+```
+$ node -v
+v12.16.1
+$ npm -v
+6.14.4
+```
+
+##### Install Bower
+
+**Bower** is a package manager for the web. To install bower open terminal and type the following command.
+
+```
+$ npm install -g bower
+```
+
+To check which version of bower is installed type the following command in the terminal.
+
+```
+$ bower -v
+1.8.8
+```
+
+##### Install Ruby for using Compass
+
+**Compass** is an open source CSS Authoring Framework and it is used by both old-IGAMT and TCAMT.
+
+To use Compass, we need to install **Ruby** like the following:
+
+```
+$ brew install ruby
+```
+
+This should install the latest Ruby version.
+
+##### Install Grunt and build front-end source code
+
+**Grunt** is the JavaScript Task Runner. Use the following command in the terminal to install Grunt globally.
+
+```
+$ npm install -g grunt-cli
+```
+
+To build with `Grunt`:
+
+```
+$ cd tcamt-lite-client
+$ bower install
+$ npm install
+$ gem install compass
+$ grunt build
+```
+
+### Backend Development
+
+**Backend** is server side of the website. It stores and arranges data, and also makes sure everything on the client-side of the website works fine.
+
+##### Install Java Development Kit(JDK) 
+
+Oracle’s recent changes to Java licensing have meant that many enterprises are re-evaluating their requirements for a stable Java distribution with reliable support at a reasonable cost.
+
+Therefore, we install **AdoptOpenJDK** provided by an open community.
+
+```
+$ brew tap adoptopenjdk/openjdk
+$ brew cask install adoptopenjdk8
+```
+
+Make sure java is installed.
+```
+$ java -version
+openjdk version "1.8.0_242"
+OpenJDK Runtime Environment (AdoptOpenJDK)(build 1.8.0_242-b08)
+OpenJDK 64-Bit Server VM (AdoptOpenJDK)(build 25.242-b08, mixed mode)
+```
+
+##### Install Apache Maven
+
+**Apache Maven** is a software project management and comprehension tool. Based on the concept of a project object model (POM), Maven can manage a project's build, reporting and documentation from a central piece of information.
+
+Run the follwing command on Terminal
+
+```
+$ brew install maven
+```
+
+Check the version using mvn.
+
+```
+$ mvn -v
+Apache Maven 3.5.0 (ff8f5e7444045639af65f6095c62210b5713f426; 2017-04-03T15:39:06-04:00)
+Maven home: /usr/local/Cellar/maven/3.5.0/libexec
+Java version: 1.8.0_60, vendor: Oracle Corporation
+Java home: /Library/Java/JavaVirtualMachines/jdk1.8.0_60.jdk/Contents/Home/jre
+Default locale: en_US, platform encoding: UTF-8
+OS name: "mac os x", version: "10.12.5", arch: "x86_64", family: "mac"
+```
+
+##### Install Apache Tomcat
+
+The **Apache Tomcat** software is an open source implementation of the Java Servlet, JavaServer Pages, Java Expression Language and Java WebSocket technologies. The Java Servlet, JavaServer Pages, Java Expression Language and Java WebSocket specifications are developed under the Java Community Process.
+
+Install `tomcat` using package manager:
+
+```
+$ brew install tomcat
+```
+
+Configure the resource for the `Tomcat` to access `MySQL`. Add the JDBC resource configuration to the file located in `/usr/local/Cellar/tomcat/9.0.33/libexec/conf/context.xml`.
+
+```
+$ diff -u context_old.xml context_new.xml
+--- context_old.xml	2020-04-07 11:38:56.668013873 -0400
++++ context_new.xml	2020-04-06 19:59:14.992543186 -0400
+@@ -28,4 +28,9 @@
+     <!--
+     <Manager pathname="" />
+     -->
++    <Resource name="jdbc/igl_jndi" auth="Container"
++        type="javax.sql.DataSource" maxActive="100"
++        maxIdle="30" maxWait="10000" username="root" password=""
++        driverClassName="com.mysql.jdbc.Driver"
++        url="jdbc:mysql://localhost:3306/igl"/>
+ </Context>
+```
+
+##### Installing Eclipse-JEE 
+
+**Eclipse** is an integrated development environment (IDE) used in computer programming, and is the most widely used Java IDE. It contains a base workspace and an extensible plug-in system for customising the environment. Eclipse is written mostly in Java and its primary use is for developing Java applications, but it may also be used to develop applications in other programming languages via plug-ins.
+
+The following is the single command required to install Eclipse IDE on macOS using Homebrew.
+
+```
+$ brew cask install eclipse-jee
+```
