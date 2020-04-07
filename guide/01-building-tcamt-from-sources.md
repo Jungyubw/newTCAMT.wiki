@@ -1,10 +1,8 @@
-# Building TCAMT from sources
-
 This post explains how to compile and install TCAMT from the source code on **macOS Catalina**
 
-### Prerequisites
+## Prerequisites
 
-##### Install Xcode command-line tools
+#### Install Xcode command-line tools
 
 Apple’s XCode includes command-line tools that are required by `brew`, and is available for free on the App Store. Make sure you are running the latest version.
 
@@ -12,17 +10,17 @@ Apple’s XCode includes command-line tools that are required by `brew`, and is 
 $ xcode-select --install
 ```
 
-##### Install Homebrew
+#### Install Homebrew
 
-OSX does not include the Homebrew brew package by default.
+OSX does not include the Homebrew package by default.
 
 ```
 $ /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)"
 ```
 
-### Getting MySQL with importing data
+## Getting MySQL with importing data
 
-Install **MySQL** with package manager. It is used as database for the user account of TCAMT and old-IGAMT.
+Install **MySQL** with package manager. It is used as database for the user account of both TCAMT and old-IGAMT.
 
 ```
 $ brew install mysql@5.7
@@ -62,12 +60,20 @@ $ mysql -u root igl < Dump20200404.sql
 Verify that the data has been moved correctly.
 ```
 $ mysql -u root igl
+mysql> select count(*) from Account;
++----------+
+| count(*) |
++----------+
+|        3 |
++----------+
+1 row in set (0.01 sec)
+
 mysql> quit
 ```
 
-### Getting MongoDB with importing data
+## Getting MongoDB with importing data
 
-Install **MongoDB** with package manager. It is the main database for IGAMT(old-IGAMT)and TCAMT.
+Install **MongoDB** with package manager. It is the main database for IGAMT, old-IGAMT and TCAMT.
 
 ```
 $ brew tap mongodb/brew
@@ -108,7 +114,7 @@ $ mongo
 1
 ```
 
-### Downloading source code from Github
+## Downloading source code from Github
 
 Git clone.
 
@@ -118,11 +124,11 @@ $ cd newTCAMT
 $ git checkout test
 ```
 
-### Frontend Development
+## Frontend Development
 
 The part of a website that user interacts with directly is termed as **front end**. It is also referred to as the `client side` of the application.
 
-##### Install Node.js and NPM
+#### Install Node.js and NPM
 
 **Node.js** is a JavaScript-based environment which you can use to create web-servers and networked applications. You can also use it to perform helpful tasks on your computer such as concatenating and minifying JavaScript files and compiling Sass files into CSS.
 
@@ -143,7 +149,7 @@ $ npm -v
 6.14.4
 ```
 
-##### Install Bower
+#### Install Bower
 
 **Bower** is a package manager for the web. To install bower open terminal and type the following command.
 
@@ -158,7 +164,7 @@ $ bower -v
 1.8.8
 ```
 
-##### Install Ruby for using Compass
+#### Install Ruby for using Compass
 
 **Compass** is an open source CSS Authoring Framework and it is used by both old-IGAMT and TCAMT.
 
@@ -170,7 +176,7 @@ $ brew install ruby
 
 This should install the latest Ruby version.
 
-##### Install Grunt and build front-end source code
+#### Install Grunt and build front-end source code
 
 **Grunt** is the JavaScript Task Runner. Use the following command in the terminal to install Grunt globally.
 
@@ -188,13 +194,13 @@ $ gem install compass
 $ grunt build
 ```
 
-### Backend Development
+## Backend Development
 
 **Backend** is server side of the website. It stores and arranges data, and also makes sure everything on the client-side of the website works fine.
 
-##### Install Java Development Kit(JDK) 
+#### Install Java Development Kit(JDK) 
 
-Oracle’s recent changes to Java licensing have meant that many enterprises are re-evaluating their requirements for a stable Java distribution with reliable support at a reasonable cost.
+_Oracle’s recent changes to Java licensing have meant that many enterprises are re-evaluating their requirements for a stable Java distribution with reliable support at a reasonable cost._
 
 Therefore, we install **AdoptOpenJDK** provided by an open community.
 
@@ -211,7 +217,7 @@ OpenJDK Runtime Environment (AdoptOpenJDK)(build 1.8.0_242-b08)
 OpenJDK 64-Bit Server VM (AdoptOpenJDK)(build 25.242-b08, mixed mode)
 ```
 
-##### Install Apache Maven
+#### Install Apache Maven
 
 **Apache Maven** is a software project management and comprehension tool. Based on the concept of a project object model (POM), Maven can manage a project's build, reporting and documentation from a central piece of information.
 
@@ -233,7 +239,7 @@ Default locale: en_US, platform encoding: UTF-8
 OS name: "mac os x", version: "10.12.5", arch: "x86_64", family: "mac"
 ```
 
-##### Install Apache Tomcat
+#### Install Apache Tomcat
 
 The **Apache Tomcat** software is an open source implementation of the Java Servlet, JavaServer Pages, Java Expression Language and Java WebSocket technologies. The Java Servlet, JavaServer Pages, Java Expression Language and Java WebSocket specifications are developed under the Java Community Process.
 
@@ -261,7 +267,7 @@ $ diff -u context_old.xml context_new.xml
  </Context>
 ```
 
-##### Installing Eclipse-JEE 
+#### Installing Eclipse-JEE 
 
 **Eclipse** is an integrated development environment (IDE) used in computer programming, and is the most widely used Java IDE. It contains a base workspace and an extensible plug-in system for customising the environment. Eclipse is written mostly in Java and its primary use is for developing Java applications, but it may also be used to develop applications in other programming languages via plug-ins.
 
