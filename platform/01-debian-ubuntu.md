@@ -105,7 +105,7 @@ $ mongo
 
 **NPM** is a `package manager` that makes installing Node `packages` fast and easy. A package, also called a module, is just a code library that extends Node by adding useful features. For example, the `request` module simplifies the process of making HTTP requests so you can easily get web resources from other sites.
 
-NPM is installed when you install Node.js. Installing Node.js and NPM is pretty straightforward using Homebrew.
+NPM is installed when you install Node.js. Installing Node.js and NPM is pretty straightforward using `apt`.
 
 ```
 $ curl -sL https://deb.nodesource.com/setup_12.x | sudo -E bash -
