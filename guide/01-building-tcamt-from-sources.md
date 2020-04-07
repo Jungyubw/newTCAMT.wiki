@@ -35,7 +35,8 @@ $ brew services start mysql@5.7
 Make sure the MySQL-Server is started.
 ```
 $ pf -ef | grep mysql
-mysql     1183     1  0 09:37 ?        00:00:02 /usr/sbin/mysqld --daemonize --pid-file=/run/mysqld/mysqld.pid
+  501   415     1   0  5:15PM ??         0:00.03 /bin/sh /usr/local/opt/mysql@5.7/bin/mysqld_safe --datadir=/usr/local/var/mysql
+  501   593   415   0  5:15PM ??         0:03.23 /usr/local/opt/mysql@5.7/bin/mysqld --basedir=/usr/local/opt/mysql@5.7 --datadir=/usr/local/var/mysql --plugin-dir=/usr/local/opt/mysql@5.7/lib/plugin --log-error=Sukchanui-MacBookPro.local.err --pid-file=Sukchanui-MacBookPro.local.pid
 ```
 
 Create the `igl` schema in MySQL.
@@ -89,7 +90,7 @@ $ brew services start mongodb-community@4.2
 Make sure the MongoDB-Server is started.
 ```
 $ pf -ef | grep mongod
-mongodb   1075     1  0 09:37 ?        00:00:16 /usr/bin/mongod --unixSocketPrefix=/run/mongodb --config /etc/mongodb.conf
+  501   399     1   0  5:15PM ??         0:43.48 /usr/local/opt/mongodb-community/bin/mongod --config /usr/local/etc/mongod.conf
 ```
 
 Go the original DB server, and export MongoDB using `mongodump` command.
@@ -144,7 +145,7 @@ Make sure you have Node and NPM installed by running simple command to see what 
 
 ```
 $ node -v
-v12.16.1
+v13.12.0
 $ npm -v
 6.14.4
 ```
@@ -231,12 +232,11 @@ Check the version using mvn.
 
 ```
 $ mvn -v
-Apache Maven 3.5.0 (ff8f5e7444045639af65f6095c62210b5713f426; 2017-04-03T15:39:06-04:00)
-Maven home: /usr/local/Cellar/maven/3.5.0/libexec
-Java version: 1.8.0_60, vendor: Oracle Corporation
-Java home: /Library/Java/JavaVirtualMachines/jdk1.8.0_60.jdk/Contents/Home/jre
+Apache Maven 3.6.3 (cecedd343002696d0abb50b32b541b8a6ba2883f)
+Maven home: /usr/local/Cellar/maven/3.6.3_1/libexec
+Java version: 13.0.2, vendor: N/A, runtime: /usr/local/Cellar/openjdk/13.0.2+8_2/libexec/openjdk.jdk/Contents/Home
 Default locale: en_US, platform encoding: UTF-8
-OS name: "mac os x", version: "10.12.5", arch: "x86_64", family: "mac"
+OS name: "mac os x", version: "10.15.4", arch: "x86_64", family: "mac"
 ```
 
 #### Install Apache Tomcat
