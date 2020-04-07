@@ -177,13 +177,15 @@ $ brew install ruby
 
 This should install the latest Ruby version.
 
-#### Install Grunt and build front-end source code
+#### Install Grunt
 
 **Grunt** is the JavaScript Task Runner. Use the following command in the terminal to install Grunt globally.
 
 ```
 $ npm install -g grunt-cli
 ```
+
+#### Build Front-end Source Code
 
 To build with `Grunt`:
 
@@ -277,27 +279,65 @@ The following is the single command required to install Eclipse IDE on macOS usi
 $ brew cask install eclipse-jee
 ```
 
-#### Build Server
+#### Build Back-end source code
+
+Start compiling the source code from now on. First, click on the icon to run `eclpise-jee`
+
+1. Select the workspace directory and press the **Launch** Button.
 ![IDE-launcher](https://raw.githubusercontent.com/wiki/Jungyubw/newTCAMT/images/eclipse/110-IDE-launcher.png)
+
+2. Close the **Welcome** screen as shown below:
 ![welcome](https://raw.githubusercontent.com/wiki/Jungyubw/newTCAMT/images/eclipse/120-welcome.png)
+
+3. Choose File->**Import**
 ![file-import](https://raw.githubusercontent.com/wiki/Jungyubw/newTCAMT/images/eclipse/130-file-import.png)
+
+4. On Import Window, select **Existing Maven Project**.
 ![existing-maven-project](https://raw.githubusercontent.com/wiki/Jungyubw/newTCAMT/images/eclipse/140-existing-maven-project.png)
+
+5. Use the **Browser** button to select the github repository for TCAMT.
 ![maven-browser](https://raw.githubusercontent.com/wiki/Jungyubw/newTCAMT/images/eclipse/150-maven-browser.png)
 ![project_open](https://raw.githubusercontent.com/wiki/Jungyubw/newTCAMT/images/eclipse/160-project_open.png)
+
+6. Make sure all projects are selected and press the **Finish** button.
 ![import-maven-project](https://raw.githubusercontent.com/wiki/Jungyubw/newTCAMT/images/eclipse/170-import-maven-project.png)
+
+7. Check the status bar and wait for it.
 ![wait-status-bar](https://raw.githubusercontent.com/wiki/Jungyubw/newTCAMT/images/eclipse/180-wait-status-bar.png)
+
+8. Choose **7 Maven Install** in the Project-> Run As Menu
 ![maven-install](https://raw.githubusercontent.com/wiki/Jungyubw/newTCAMT/images/eclipse/190-maven-install.png)
+
+9. Make sure every project is **SUCCESS**.
 ![check-maven-install](https://raw.githubusercontent.com/wiki/Jungyubw/newTCAMT/images/eclipse/200-check-maven-install.png)
+
+10. Click the link in the **Server** tab to start configuring **Tomcat**.
 ![server-tab](https://raw.githubusercontent.com/wiki/Jungyubw/newTCAMT/images/eclipse/210-server-tab.png)
+
+11. Select **Tomcat v9.0 Server" and Press the **Next** Button.
 ![new-server-next](https://raw.githubusercontent.com/wiki/Jungyubw/newTCAMT/images/eclipse/220-new-server-next.png)
+
+12. Use the **Browser** button to specify where **Tomcat** is installed.
 ![tomcat-brower](https://raw.githubusercontent.com/wiki/Jungyubw/newTCAMT/images/eclipse/230-tomcat-brower.png)
 ![tomcat-open](https://raw.githubusercontent.com/wiki/Jungyubw/newTCAMT/images/eclipse/240-tomcat-open.png)
 ![tomcat-finish](https://raw.githubusercontent.com/wiki/Jungyubw/newTCAMT/images/eclipse/250-tomcat-finish.png)
+
+13. Right clink on the added **Tomcat v9.0 Server at localhost** and select **Add and Remove** Button.
 ![add-remove-server](https://raw.githubusercontent.com/wiki/Jungyubw/newTCAMT/images/eclipse/260-add-remove-server.png)
+
+14. Move **tcamt-list-controller** to the right to configure them on the server.
 ![add-server](https://raw.githubusercontent.com/wiki/Jungyubw/newTCAMT/images/eclipse/270-add-server.png)
 ![add-server-finish](https://raw.githubusercontent.com/wiki/Jungyubw/newTCAMT/images/eclipse/280-add-server-finish.png)
+
+15. Start **Tomcat** Server
 ![start-server](https://raw.githubusercontent.com/wiki/Jungyubw/newTCAMT/images/eclipse/290-start-server.png)
 ![check-server](https://raw.githubusercontent.com/wiki/Jungyubw/newTCAMT/images/eclipse/300-check-server.png)
+
+16. Go to **http://localhost:8080/tcamt** using your web browser.
 ![connect-to-server](https://raw.githubusercontent.com/wiki/Jungyubw/newTCAMT/images/eclipse/310-connect-to-server.png)
+
+17. Login with Username `tcamt` and Password `Q1w2e3r4`.
 ![login](https://raw.githubusercontent.com/wiki/Jungyubw/newTCAMT/images/eclipse/320-login.png)
+
+18. If your development environment is installed properly, **Test Plans** are displayed as follows.
 ![check-ui](https://raw.githubusercontent.com/wiki/Jungyubw/newTCAMT/images/eclipse/330-check-ui.png)
