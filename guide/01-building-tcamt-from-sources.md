@@ -120,9 +120,8 @@ $ mongo
 Git clone.
 
 ```
-$ git clone https://github.com/Jungyubw/newTCAMT.git
-$ cd newTCAMT
-$ git checkout test
+$ git clone https://github.com/usnistgov/tcamt-2.git
+$ cd tcamt-2
 ```
 
 ## Frontend Development
